@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านแอพพรีเมียม & สติ๊กเกอร์ไลน์สุดคิ้วท์ | @612oumfm</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kanit & Mali for cute readable Thai typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #fff8fa;
+      background-image:
+        radial-gradient(#fbcfe8 1.2px, transparent 1.2px),
+        radial-gradient(#fde68a 1.2px, #fff8fa 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+    .font-cute {
+      font-family: 'Mali', 'Kanit', cursive;
+    }
+    .sticker-card {
+      box-shadow: 0 6px 0 rgba(244, 114, 182, 0.18), 0 10px 20px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .sticker-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 rgba(244, 114, 182, 0.24), 0 14px 24px rgba(0, 0, 0, 0.06);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-700 min-h-screen flex flex-col selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden transition-all duration-300 transform -translate-y-4 opacity-0 w-[92%] max-w-sm">
+    <div class="bg-slate-800/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-white/10">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
+      <span id="toast-msg" class="leading-snug">คัดลอกเรียบร้อย!</span>
+    </div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-pink-100">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-400 to-pink-300 flex items-center justify-center text-white shadow-sm animate-float">
+          <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-cute font-bold text-base sm:text-lg text-rose-500 leading-tight">แอพพรีเมียม & สติ๊กเกอร์</h1>
+          <p class="text-[11px] text-slate-400 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            พร้อมส่งไว • แอดไลน์ <span class="font-semibold text-rose-400">@612oumfm</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Seller Mode Toggle Button with Order Badge -->
+        <button onclick="toggleSellerMode()" title="ระบบหลังบ้านแม่ค้า" class="relative p-2.5 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 border border-amber-200 transition text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-store text-sm"></i>
+          <span class="hidden sm:inline">หลังบ้าน</span>
+          <span id="order-badge-count" class="hidden absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </button>
+
+        <!-- Direct LINE Contact -->
+        <a href="https://line.me/R/ti/p/@612oumfm" target="_blank" rel="noopener noreferrer" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+          <i class="fa-brands fa-line text-base"></i>
+          <span>ทักแชท</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-16 space-y-6">
+
+    <!-- Cute Promo Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-100 via-pink-50 to-amber-50 border-2 border-white p-5 sm:p-6 shadow-sm">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 bg-white/90 text-rose-500 text-xs font-semibold px-3 py-1 rounded-full shadow-xs border border-pink-100">
+            <i class="fa-solid fa-sparkles text-amber-400"></i> เลือกแพ็กเกจ -> โอนเงิน -> แนบสลิปได้เลย!
+          </span>
+          <h2 class="font-cute text-xl sm:text-2xl font-bold text-slate-800">
+            ส่งไว ใช้งานได้จริง 100% 🎀
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            กดเลือกแอพที่ต้องการ โอนชำระผ่านเลขบัญชีและอัปโหลดสลิปในหน้าเว็บได้ทันที
+          </p>
+        </div>
+        <div class="shrink-0">
+          <button onclick="copyLineId()" class="w-full sm:w-auto bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 px-4 py-2.5 rounded-2xl text-xs font-medium shadow-xs flex items-center justify-center gap-2 transition active:scale-95">
+            <span class="bg-[#06C755] text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px]">
+              <i class="fa-brands fa-line"></i>
+            </span>
+            <span>LINE: <strong>@612oumfm</strong></span>
+            <i class="fa-regular fa-copy text-slate-400"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Decorative circles -->
+      <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-pink-200/30 pointer-events-none"></div>
+      <div class="absolute right-20 -top-8 w-20 h-20 rounded-full bg-amber-200/30 pointer-events-none"></div>
+    </section>
+
+    <!-- Seller Backend Panel (Hidden by default, toggled via Store icon) -->
+    <section id="seller-panel" class="hidden bg-amber-50/95 border-2 border-dashed border-amber-300 rounded-3xl p-4 sm:p-5 space-y-4 shadow-md">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <h2 class="font-cute font-bold text-amber-900 flex items-center gap-2 text-sm sm:text-base">
+          <i class="fa-solid fa-store text-amber-500"></i>
+          ระบบหลังบ้านแม่ค้า (จัดการร้าน & ดูออเดอร์)
+        </h2>
+        <button onclick="toggleSellerMode()" class="text-xs bg-white text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-medium hover:bg-amber-100">ปิด</button>
+      </div>
+
+      <!-- Backend Navigation Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchSellerTab('orders')" id="stab-orders" class="bg-amber-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+          <i class="fa-solid fa-receipt"></i> ออเดอร์ & สลิปลูกค้า (<span id="tab-order-count">0</span>)
+        </button>
+        <button onclick="switchSellerTab('add-product')" id="stab-add-product" class="bg-white text-amber-800 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i> เพิ่มแอพ / จัดการสินค้า
+        </button>
+        <button onclick="switchSellerTab('bank')" id="stab-bank" class="bg-white text-amber-800 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-building-columns"></i> ตั้งค่าเลขบัญชีรับเงิน
+        </button>
+      </div>
+
+      <!-- TAB 1: Customer Orders & Slip Verification -->
+      <div id="seller-tab-orders" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-amber-800">รายการที่ลูกค้ากดสั่งซื้อและแนบสลิปเข้ามาจะแสดงที่นี่ กด <b>"ส่งมอบงาน"</b> เพื่อใส่รหัสให้ลูกค้าได้เลย</p>
+        </div>
+        <div id="admin-orders-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+          <!-- Orders injected via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: Add / Manage Products -->
+      <div id="seller-tab-add-product" class="hidden space-y-4">
+        <div class="bg-white/90 rounded-2xl p-4 border border-amber-200/80 space-y-3">
+          <h3 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-plus text-emerald-500"></i> เพิ่มแอพหรือสติ๊กเกอร์ใหม่ขึ้นหน้าร้าน
+          </h3>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">ชื่อแอพ / แพ็กเกจ *</label>
+              <input id="new-prod-title" type="text" placeholder="เช่น YouTube Premium 30 วัน" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">หมวดหมู่</label>
+              <select id="new-prod-cat" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="apps">🎨 แอพพรีเมียม</option>
+                <option value="stickers">🧸 สติ๊กเกอร์ไลน์</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">ราคาปกติ (บาท) *</label>
+              <input id="new-prod-price" type="number" placeholder="เช่น 59" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">ส่วนลดรีทวิต (บาท) <span class="text-slate-400 font-normal">(ไม่มีใส่ 0)</span></label>
+              <input id="new-prod-discount" type="number" value="0" placeholder="เช่น 10" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">คำโปรยสั้นๆ ใต้ชื่อ</label>
+              <input id="new-prod-sub" type="text" placeholder="เช่น เมลลูกค้า • ต่อเมลเดิมได้" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">ป้ายกำกับ & สีการ์ด</label>
+              <div class="flex gap-2">
+                <input id="new-prod-badge" type="text" value="มาใหม่ ✨" class="w-2/3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <select id="new-prod-color" class="w-1/3 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="pink">ชมพู</option>
+                  <option value="rose">แดงพาสเทล</option>
+                  <option value="emerald">เขียวมิ้นท์</option>
+                  <option value="amber">เหลืองครีม</option>
+                  <option value="purple">ม่วงลาเวนเดอร์</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">จุดเด่น / รายละเอียด (คั่นแต่ละข้อด้วยลูกน้ำ , )</label>
+            <input id="new-prod-features" type="text" placeholder="เช่น ดูไม่มีโฆษณา, ฟังเพลงปิดหน้าจอได้, รับประกันตลอดการใช้งาน" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button onclick="addNewProduct()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-xl text-xs shadow-sm flex items-center gap-1.5 transition active:scale-95">
+              <i class="fa-solid fa-check"></i> บันทึกขึ้นหน้าร้านทันที
+            </button>
+          </div>
+        </div>
+
+        <!-- Existing Product List Manager -->
+        <div class="bg-white/90 rounded-2xl p-4 border border-amber-200/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-slate-700">รายการสินค้าทั้งหมดในร้าน (<span id="admin-prod-count">0</span> รายการ)</h4>
+            <button onclick="resetDefaultProducts()" class="text-[11px] text-rose-500 hover:underline">รีเซ็ตค่าเริ่มต้น</button>
+          </div>
+          <div id="admin-product-list" class="divide-y divide-slate-100 max-h-48 overflow-y-auto pr-1">
+            <!-- Admin list injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Bank Account Settings -->
+      <div id="seller-tab-bank" class="hidden bg-white/90 rounded-2xl p-4 border border-amber-200/80 space-y-3">
+        <h3 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+          <i class="fa-solid fa-building-columns text-rose-500"></i> ตั้งค่าบัญชีธนาคารสำหรับให้ลูกค้าโอนเงิน
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">ธนาคาร / พร้อมเพย์</label>
+            <input id="bank-name-input" type="text" value="ธนาคารกสิกรไทย (KBank)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">หมายเลขบัญชี / เบอร์พร้อมเพย์</label>
+            <input id="bank-num-input" type="text" value="123-4-56789-0" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">ชื่อบัญชี</label>
+            <input id="bank-holder-input" type="text" value="น.ส. ใจดี มีสุข (ร้าน @612oumfm)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button onclick="saveBankInfo()" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold px-4 py-2 rounded-xl text-xs shadow-sm flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลบัญชี
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <button onclick="filterCategory('all')" id="tab-all" class="tab-active px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+        ✨ ทั้งหมด
+      </button>
+      <button onclick="filterCategory('apps')" id="tab-apps" class="bg-white text-slate-600 hover:bg-pink-50 border border-pink-100 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+        🎨 แอพพรีเมียม
+      </button>
+      <button onclick="filterCategory('stickers')" id="tab-stickers" class="bg-white text-slate-600 hover:bg-pink-50 border border-pink-100 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+        🧸 สติ๊กเกอร์ไลน์ราคาถูก
+      </button>
+    </nav>
+
+    <!-- Product Grid -->
+    <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Products injected via JavaScript -->
+    </section>
+
+    <!-- Trust & How to Order Section -->
+    <section class="bg-white/90 rounded-3xl border border-pink-100 p-5 space-y-4">
+      <h3 class="font-cute font-bold text-base text-slate-800 flex items-center gap-2">
+        <i class="fa-solid fa-heart text-rose-400"></i> ขั้นตอนการสั่งซื้อและชำระเงินง่ายๆ
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-pink-50/70 rounded-2xl p-3.5 border border-pink-100/80">
+          <div class="w-7 h-7 rounded-full bg-rose-400 text-white font-bold flex items-center justify-center mb-2">1</div>
+          <p class="font-semibold text-slate-800 mb-0.5">เลือกแพ็กเกจ</p>
+          <p class="text-slate-500">กดปุ่มสั่งซื้อตรงรายการแอพหรือสติ๊กเกอร์ที่ต้องการ</p>
+        </div>
+        <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-100/80">
+          <div class="w-7 h-7 rounded-full bg-amber-400 text-white font-bold flex items-center justify-center mb-2">2</div>
+          <p class="font-semibold text-slate-800 mb-0.5">โอนเงิน & อัปโหลดสลิป</p>
+          <p class="text-slate-500">คัดลอกเลขบัญชี โอนเงิน แนบสลิป และกรอกเมล/ไอดีไลน์</p>
+        </div>
+        <div class="bg-emerald-50/70 rounded-2xl p-3.5 border border-emerald-100/80">
+          <div class="w-7 h-7 rounded-full bg-emerald-400 text-white font-bold flex items-center justify-center mb-2">3</div>
+          <p class="font-semibold text-slate-800 mb-0.5">รับรหัส / ของขวัญทันที</p>
+          <p class="text-slate-500">แม่ค้าตรวจสลิปและจัดส่งรหัสหรือของขวัญให้ทันทีค่ะ</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-pink-100 py-5 px-4 text-center text-xs text-slate-400">
+    <p class="font-medium text-slate-500">ร้านแอพพรีเมียม & สติ๊กเกอร์ไลน์ราคาถูก • LINE: <span class="text-rose-500 font-semibold">@612oumfm</span></p>
+    <p class="mt-1">เปิดให้บริการทุกวัน ส่งไว ดูแลหลังการขายตลอดอายุการใช้งาน</p>
+  </footer>
+
+  <!-- Customer Order & Payment Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-pink-100 space-y-4">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="modal-badge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pink-100 text-rose-600 mb-1">แพ็กเกจยอดนิยม</span>
+          <h3 id="modal-title" class="font-cute font-bold text-lg text-slate-800">Canva Pro 30 วัน</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500">เมลลูกค้า • สามารถใช้เมลเดิมได้</p>
+        </div>
+        <button onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Retweet Discount Toggle (Shown only for items with retweet discount) -->
+      <div id="retweet-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div class="text-xs">
+          <p class="font-semibold text-rose-700 flex items-center gap-1">
+            <i class="fa-solid fa-retweet"></i> ใช้สิทธิ์รีทวิตลดราคา!
+          </p>
+          <p id="retweet-desc" class="text-rose-500 text-[11px]">ลดทันที 15.- เมื่อรีทวิตโพสต์หน้าร้าน</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+          <input type="checkbox" id="retweet-toggle" onchange="updateModalPrice()" class="sr-only peer">
+          <div class="w-11 h-6 bg-rose-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+        </label>
+      </div>
+
+      <!-- Price Display -->
+      <div class="bg-pink-50/70 rounded-2xl px-4 py-2.5 flex items-center justify-between border border-pink-100">
+        <span class="text-xs font-semibold text-slate-600">ยอดชำระสุทธิ</span>
+        <div class="text-right">
+          <span id="modal-old-price" class="hidden text-xs text-slate-400 line-through mr-1">70.-</span>
+          <span id="modal-price" class="font-cute text-2xl font-bold text-rose-500">40.-</span>
+        </div>
+      </div>
+
+      <!-- Bank Transfer Info Card -->
+      <div class="bg-gradient-to-br from-sky-50 to-indigo-50/70 border border-sky-200 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-sky-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-building-columns text-sky-500"></i> ช่องทางโอนเงินชำระค่าบริการ
+          </span>
+          <span class="text-[10px] bg-white text-sky-600 px-2 py-0.5 rounded-full font-semibold border border-sky-100">โอนได้ทุกธนาคาร</span>
+        </div>
+        <div class="bg-white/90 rounded-xl p-2.5 border border-sky-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="display-bank-name" class="text-[11px] font-semibold text-slate-500 truncate">ธนาคารกสิกรไทย (KBank)</p>
+            <p id="display-bank-num" class="text-base font-bold text-slate-800 tracking-wide">123-4-56789-0</p>
+            <p id="display-bank-holder" class="text-[11px] text-slate-500 truncate">น.ส. ใจดี มีสุข (ร้าน @612oumfm)</p>
+          </div>
+          <button onclick="copyBankAccount()" class="shrink-0 bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1 transition active:scale-95">
+            <i class="fa-regular fa-copy"></i> คัดลอกเลข
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Input Fields -->
+      <div class="space-y-3">
+        <div>
+          <label id="modal-input-label" class="block text-xs font-semibold text-slate-700 mb-1">กรอกอีเมลลูกค้า (ใช้เมลเดิมได้) *</label>
+          <input id="customer-detail" type="text" placeholder="เช่น yourname@gmail.com" class="w-full rounded-2xl border border-pink-200 bg-pink-50/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ช่องทางติดต่อกลับ (LINE ID / แอค X) *</label>
+          <input id="customer-contact" type="text" placeholder="เช่น @lineid หรือ @twitter" class="w-full rounded-2xl border border-pink-200 bg-pink-50/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+        </div>
+
+        <!-- Slip Upload Box -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">อัปโหลดสลิปโอนเงิน *</label>
+          <label for="slip-upload-input" class="cursor-pointer border-2 border-dashed border-pink-300 hover:border-rose-400 bg-pink-50/30 hover:bg-pink-50/70 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center transition">
+            <div id="slip-placeholder" class="space-y-1">
+              <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+              </div>
+              <p class="text-xs font-semibold text-slate-700">แตะเพื่อเลือกรูปสลิปโอนเงิน</p>
+              <p class="text-[10px] text-slate-400">รองรับไฟล์ภาพ JPG, PNG</p>
+            </div>
+            <div id="slip-preview-container" class="hidden w-full space-y-2">
+              <img id="slip-preview-img" src="" alt="ตัวอย่างสลิปโอนเงิน" class="max-h-40 mx-auto rounded-xl border border-pink-200 shadow-xs object-contain">
+              <p class="text-[11px] text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> แนบสลิปเรียบร้อย (แตะเพื่อเปลี่ยนรูป)</p>
+            </div>
+          </label>
+          <input id="slip-upload-input" type="file" accept="image/*" onchange="handleSlipUpload(event)" class="hidden">
+        </div>
+      </div>
+
+      <!-- Submit Buttons -->
+      <div class="space-y-2 pt-1">
+        <button onclick="submitCustomerOrder()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold py-3 rounded-2xl shadow-md shadow-rose-200 flex items-center justify-center gap-2 text-sm transition active:scale-95">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>ยืนยันการสั่งซื้อ & ส่งสลิปเข้าระบบ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success & Forward to LINE Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-emerald-100 text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center mx-auto text-2xl animate-bounce">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-cute font-bold text-lg text-slate-800">ส่งคำสั่งซื้อสำเร็จแล้ว! 🎉</h3>
+        <p class="text-xs text-slate-500">ระบบบันทึกข้อมูลและสลิปของลูกค้าเรียบร้อยแล้ว สามารถกดปุ่มด้านล่างเพื่อทักแจ้งแม่ค้าใน LINE ได้เลยค่ะ</p>
+      </div>
+      <div id="order-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-left text-xs text-slate-600 whitespace-pre-line"></div>
+      <div class="space-y-2">
+        <button onclick="copySummaryAndOpenLine()" class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold py-3 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm transition active:scale-95">
+          <i class="fa-brands fa-line text-lg"></i>
+          <span>คัดลอกออเดอร์ & เปิดแชท LINE</span>
+        </button>
+        <button onclick="closeSuccessModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium py-2.5 rounded-2xl text-xs transition">
+          กลับหน้าหลักร้านค้า
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Fulfill / Send App Credentials Modal -->
+  <div id="fulfill-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-amber-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-cute font-bold text-base text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-gift text-rose-500"></i> ส่งมอบแอพ / รหัสให้ลูกค้า
+        </h3>
+        <button onclick="closeFulfillModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="fulfill-customer-info" class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3 text-xs space-y-1 text-slate-700">
+        <!-- Customer details populated dynamically -->
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">กรอกรหัสผ่าน / ลิงก์เชิญ / แจ้งสถานะส่งของขวัญ *</label>
+        <textarea id="fulfill-cred-input" rows="3" placeholder="เช่น อีเมล: xxx@gmail.com | รหัส: 123456 หรือ ส่งคำเชิญเข้าเมลเรียบร้อยแล้วค่ะ" class="w-full rounded-2xl border border-slate-200 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="confirmFulfillOrder()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 rounded-2xl text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+          <i class="fa-regular fa-copy"></i> บันทึกส่งงาน & คัดลอกข้อความส่งลูกค้า
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slip Full Image Preview Modal -->
+  <div id="slip-viewer-modal" onclick="closeSlipViewer()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-xs">
+    <div class="max-w-sm w-full bg-white rounded-3xl p-3 space-y-2 text-center" onclick="event.stopPropagation()">
+      <img id="slip-viewer-img" src="" alt="สลิปโอนเงินลูกค้า" class="w-full max-h-[75vh] object-contain rounded-2xl">
+      <button onclick="closeSlipViewer()" class="w-full bg-slate-800 text-white py-2 rounded-xl text-xs font-semibold">ปิดรูปสลิป</button>
+    </div>
+  </div>
+
+  <script>
+    // Default Store Inventory Data
+    const defaultProducts = [
+      {
+        id: 'canva-30',
+        category: 'apps',
+        title: 'Canva Pro 30 วัน',
+        subtitle: 'เมลลูกค้า • สามารถใช้เมลเดิมได้',
+        price: 40,
+        discount: 0,
+        badge: 'ขายดีมาก 🔥',
+        color: 'pink',
+        icon: 'fa-palette',
+        features: ['ใช้เมลเดิมได้ งานเก่าไม่หาย', 'ใช้งานฟีเจอร์โปรครบทุกอย่าง', 'ส่งไว พร้อมใช้งานทันที'],
+        inputLabel: 'กรอกอีเมลลูกค้า (ใช้เมลเดิมได้)',
+        inputPlaceholder: 'เช่น yourname@gmail.com'
+      },
+      {
+        id: 'capcut-7',
+        category: 'apps',
+        title: 'CapCut Pro 7 วัน',
+        subtitle: 'ใช้งานส่วนตัว • รีทวิตลด 15.-',
+        price: 70,
+        discount: 15,
+        badge: 'รีลด 15.- 💸',
+        color: 'rose',
+        icon: 'fa-clapperboard',
+        features: ['ใช้งานส่วนตัว ไม่ปนกับใคร', 'ปลดล็อกเอฟเฟกต์และฟอนต์โปร', 'รีทวิตโพสต์ร้านลดเหลือ 55.-'],
+        inputLabel: 'ชื่อเล่น / แอคเคาท์ X (กรณีใช้สิทธิ์รีลด)',
+        inputPlaceholder: 'พิมพ์ชื่อเล่นหรือ @แอคเคาท์ของคุณ'
+      },
+      {
+        id: 'capcut-30',
+        category: 'apps',
+        title: 'CapCut Pro 30 วัน',
+        subtitle: 'ใช้งานส่วนตัว • รีทวิตลด 40.-',
+        price: 250,
+        discount: 40,
+        badge: 'รีลด 40.- คุ้มสุด ✨',
+        color: 'emerald',
+        icon: 'fa-video',
+        features: ['ใช้งานส่วนตัว 30 วันเต็ม', 'ตัดต่อลื่นไหล ครบทุกฟีเจอร์โปร', 'รีทวิตโพสต์ร้านลดเหลือ 210.-'],
+        inputLabel: 'ชื่อเล่น / แอคเคาท์ X (กรณีใช้สิทธิ์รีลด)',
+        inputPlaceholder: 'พิมพ์ชื่อเล่นหรือ @แอคเคาท์ของคุณ'
+      },
+      {
+        id: 'sticker-50',
+        category: 'stickers',
+        title: 'สติ๊กเกอร์ไลน์ 50 เหรียญ',
+        subtitle: 'ส่งเป็นของขวัญ ไม่ใช่เหรียญ',
+        price: 24,
+        discount: 0,
+        badge: 'ราคาเบาๆ 🧸',
+        color: 'amber',
+        icon: 'fa-face-smile-wink',
+        features: ['ส่งเป็นของขวัญเข้าไลน์โดยตรง', 'เลือกได้ทั้งสติ๊กเกอร์/ธีม/อิโมจิ', 'ไม่มีวันหมดอายุ ถูกลิขสิทธิ์'],
+        inputLabel: 'ไอดีไลน์ (LINE ID) หรือลิงก์สติ๊กเกอร์ที่ต้องการ',
+        inputPlaceholder: 'กรอก LINE ID ที่เปิดรับแอดเพื่อน'
+      },
+      {
+        id: 'sticker-100',
+        category: 'stickers',
+        title: 'สติ๊กเกอร์ไลน์ 100 เหรียญ',
+        subtitle: 'ส่งเป็นของขวัญ ไม่ใช่เหรียญ',
+        price: 48,
+        discount: 0,
+        badge: 'ยอดนิยม 💖',
+        color: 'pink',
+        icon: 'fa-gift',
+        features: ['ส่งเป็นของขวัญเข้าไลน์โดยตรง', 'รองรับสติ๊กเกอร์ดุ๊กดิ๊ก/มีเสียง', 'ส่งไวภายในไม่กี่นาที'],
+        inputLabel: 'ไอดีไลน์ (LINE ID) หรือลิงก์สติ๊กเกอร์ที่ต้องการ',
+        inputPlaceholder: 'กรอก LINE ID ที่เปิดรับแอดเพื่อน'
+      },
+      {
+        id: 'sticker-150',
+        category: 'stickers',
+        title: 'สติ๊กเกอร์ไลน์ 150 เหรียญ',
+        subtitle: 'ส่งเป็นของขวัญ ไม่ใช่เหรียญ',
+        price: 72,
+        discount: 0,
+        badge: 'ชุดใหญ่จัดเต็ม 🎀',
+        color: 'purple',
+        icon: 'fa-crown',
+        features: ['ส่งเป็นของขวัญเข้าไลน์โดยตรง', 'เลือกชุดใหญ่หรือธีมสวยๆ ได้ครบ', 'ส่งให้ตัวเองหรือส่งให้เพื่อนก็ได้'],
+        inputLabel: 'ไอดีไลน์ (LINE ID) หรือลิงก์สติ๊กเกอร์ที่ต้องการ',
+        inputPlaceholder: 'กรอก LINE ID ที่เปิดรับแอดเพื่อน'
+      }
+    ];
+
+    // Color Theme Mapping
+    const colorMap = {
+      pink: { border: 'border-pink-200', badgeBg: 'bg-pink-100 text-rose-600', iconBg: 'bg-pink-100 text-rose-500', btn: 'bg-rose-400 hover:bg-rose-500' },
+      rose: { border: 'border-rose-200', badgeBg: 'bg-rose-100 text-rose-700', iconBg: 'bg-rose-100 text-rose-600', btn: 'bg-rose-500 hover:bg-rose-600' },
+      emerald: { border: 'border-emerald-200', badgeBg: 'bg-emerald-100 text-emerald-700', iconBg: 'bg-emerald-100 text-emerald-600', btn: 'bg-emerald-500 hover:bg-emerald-600' },
+      amber: { border: 'border-amber-200', badgeBg: 'bg-amber-100 text-amber-700', iconBg: 'bg-amber-100 text-amber-600', btn: 'bg-amber-500 hover:bg-amber-600' },
+      purple: { border: 'border-purple-200', badgeBg: 'bg-purple-100 text-purple-700', iconBg: 'bg-purple-100 text-purple-600', btn: 'bg-purple-500 hover:bg-purple-600' }
+    };
+
+    // App State
+    let products = [...defaultProducts];
+    let orders = [];
+    let bankInfo = {
+      bankName: 'ธนาคารกสิกรไทย (KBank)',
+      accountNumber: '123-4-56789-0',
+      accountHolder: 'น.ส. ใจดี มีสุข (ร้าน @612oumfm)'
+    };
+
+    let currentCategory = 'all';
+    let selectedProduct = null;
+    let currentSlipDataUrl = '';
+    let lastOrderSummaryText = '';
+    let activeFulfillOrderId = null;
+
+    // Render Product Cards
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(item => {
+        const theme = colorMap[item.color] || colorMap.pink;
+        return `
+          <article class="sticker-card bg-white rounded-3xl border-2 ${theme.border} p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-2xl ${theme.iconBg} flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid ${item.icon}"></i>
+                </div>
+                <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${theme.badgeBg}">
+                  ${item.badge}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="font-cute font-bold text-lg text-slate-800">${item.title}</h3>
+                <p class="text-xs text-slate-500">${item.subtitle}</p>
+              </div>
+
+              <ul class="space-y-1.5 text-xs text-slate-600 pt-1">
+                ${item.features.map(f => `
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] text-slate-400 block">ราคาเริ่มต้น</span>
+                <span class="font-cute text-2xl font-bold text-rose-500">${item.price}.-</span>
+              </div>
+              <button onclick="openOrderModal('${item.id}')" class="${theme.btn} text-white font-medium px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                <span>สั่งซื้อ & แนบสลิป</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Tabs
+    function filterCategory(cat) {
+      currentCategory = cat;
+      ['all', 'apps', 'stickers'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === cat) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white', 'text-slate-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-white', 'text-slate-600');
+        }
+      });
+      renderProducts(cat);
+    }
+
+    // Order Modal Logic
+    function openOrderModal(productId) {
+      selectedProduct = products.find(p => p.id === productId);
+      if (!selectedProduct) return;
+
+      document.getElementById('modal-badge').textContent = selectedProduct.badge;
+      document.getElementById('modal-title').textContent = selectedProduct.title;
+      document.getElementById('modal-subtitle').textContent = selectedProduct.subtitle;
+      document.getElementById('modal-input-label').textContent = selectedProduct.inputLabel + ' *';
+
+      const detailInput = document.getElementById('customer-detail');
+      detailInput.placeholder = selectedProduct.inputPlaceholder;
+      detailInput.value = '';
+      document.getElementById('customer-contact').value = '';
+
+      // Reset Slip Upload
+      currentSlipDataUrl = '';
+      document.getElementById('slip-upload-input').value = '';
+      document.getElementById('slip-placeholder').classList.remove('hidden');
+      document.getElementById('slip-preview-container').classList.add('hidden');
+
+      // Sync Bank Info
+      document.getElementById('display-bank-name').textContent = bankInfo.bankName;
+      document.getElementById('display-bank-num').textContent = bankInfo.accountNumber;
+      document.getElementById('display-bank-holder').textContent = bankInfo.accountHolder;
+
+      // Retweet Discount Box
+      const retweetBox = document.getElementById('retweet-box');
+      const retweetToggle = document.getElementById('retweet-toggle');
+      retweetToggle.checked = false;
+
+      if (selectedProduct.discount > 0) {
+        retweetBox.classList.remove('hidden');
+        document.getElementById('retweet-desc').textContent = `ลดทันที ${selectedProduct.discount}.- เมื่อรีทวิตโพสต์หน้าร้าน`;
+      } else {
+        retweetBox.classList.add('hidden');
+      }
+
+      updateModalPrice();
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalPrice() {
+      if (!selectedProduct) return;
+      const isRetweet = document.getElementById('retweet-toggle').checked;
+      const oldPriceEl = document.getElementById('modal-old-price');
+      const priceEl = document.getElementById('modal-price');
+
+      if (isRetweet && selectedProduct.discount > 0) {
+        const finalPrice = selectedProduct.price - selectedProduct.discount;
+        oldPriceEl.textContent = `${selectedProduct.price}.-`;
+        oldPriceEl.classList.remove('hidden');
+        priceEl.textContent = `${finalPrice}.-`;
+      } else {
+        oldPriceEl.classList.add('hidden');
+        priceEl.textContent = `${selectedProduct.price}.-`;
+      }
+    }
+
+    // Handle Slip Image Upload
+    function handleSlipUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentSlipDataUrl = e.target.result;
+        document.getElementById('slip-preview-img').src = currentSlipDataUrl;
+        document.getElementById('slip-placeholder').classList.add('hidden');
+        document.getElementById('slip-preview-container').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Submit Customer Order to Admin System
+    function submitCustomerOrder() {
+      if (!selectedProduct) return;
+
+      const detail = document.getElementById('customer-detail').value.trim();
+      const contact = document.getElementById('customer-contact').value.trim();
+
+      if (!detail) {
+        showToast('กรุณากรอกอีเมลหรือไอดีไลน์สำหรับรับแอพก่อนนะคะ', true);
+        return;
+      }
+      if (!contact) {
+        showToast('กรุณากรอกช่องทางติดต่อกลับด้วยนะคะ', true);
+        return;
+      }
+      if (!currentSlipDataUrl) {
+        showToast('กรุณาอัปโหลดรูปสลิปโอนเงินก่อนยืนยันนะคะ', true);
+        return;
+      }
+
+      const isRetweet = document.getElementById('retweet-toggle').checked;
+      const finalPrice = (isRetweet && selectedProduct.discount > 0)
+        ? selectedProduct.price - selectedProduct.discount
+        : selectedProduct.price;
+
+      const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+      const timeNow = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+      const newOrder = {
+        id: orderId,
+        time: timeNow,
+        productTitle: selectedProduct.title,
+        price: finalPrice,
+        isRetweet: isRetweet && selectedProduct.discount > 0,
+        customerDetail: detail,
+        customerContact: contact,
+        slipImage: currentSlipDataUrl,
+        status: 'pending', // 'pending' | 'completed'
+        deliveredCredential: ''
+      };
+
+      orders.unshift(newOrder);
+      updateOrderBadges();
+      renderAdminOrders();
+
+      lastOrderSummaryText = [
+        `🎀 แจ้งโอนเงินสั่งซื้อ (${orderId})`,
+        `📦 รายการ: ${newOrder.productTitle}`,
+        `💰 ยอดโอน: ${newOrder.price}.- ${newOrder.isRetweet ? '(ใช้สิทธิ์รีทวิต)' : ''}`,
+        `📩 ข้อมูลรับสิทธิ์: ${newOrder.customerDetail}`,
+        `💬 ช่องทางติดต่อ: ${newOrder.customerContact}`,
+        `✅ แนบสลิปเรียบร้อยแล้วค่ะ`
+      ].join('\n');
+
+      closeOrderModal();
+
+      // Open Success Modal
+      document.getElementById('order-summary-box').textContent = lastOrderSummaryText;
+      const successModal = document.getElementById('success-modal');
+      successModal.classList.remove('hidden');
+      successModal.classList.add('flex');
+    }
+
+    function closeSuccessModal() {
+      const successModal = document.getElementById('success-modal');
+      successModal.classList.add('hidden');
+      successModal.classList.remove('flex');
+    }
+
+    function copySummaryAndOpenLine() {
+      copyTextToClipboard(lastOrderSummaryText, 'คัดลอกออเดอร์แล้ว! กำลังเปิดแชท LINE...');
+      setTimeout(() => {
+        window.open('https://line.me/R/ti/p/@612oumfm', '_blank', 'noopener,noreferrer');
+      }, 600);
+    }
+
+    // Copy Helpers
+    function copyBankAccount() {
+      copyTextToClipboard(bankInfo.accountNumber, `คัดลอกเลขบัญชี ${bankInfo.accountNumber} เรียบร้อย!`);
+    }
+
+    function copyLineId() {
+      copyTextToClipboard('@612oumfm', 'คัดลอกไอดีไลน์ @612oumfm เรียบร้อย!');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกเอง', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Seller Backend Functions
+    function toggleSellerMode() {
+      const panel = document.getElementById('seller-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        renderAdminOrders();
+        renderAdminProductList();
+      }
+    }
+
+    function switchSellerTab(tabName) {
+      const tabs = ['orders', 'add-product', 'bank'];
+      tabs.forEach(t => {
+        const panelEl = document.getElementById(`seller-tab-${t}`);
+        const btnEl = document.getElementById(`stab-${t}`);
+        if (t === tabName) {
+          panelEl.classList.remove('hidden');
+          btnEl.className = 'bg-amber-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-xs transition flex items-center gap-1.5';
+        } else {
+          panelEl.classList.add('hidden');
+          btnEl.className = 'bg-white text-amber-800 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5';
+        }
+      });
+    }
+
+    function updateOrderBadges() {
+      const pendingCount = orders.filter(o => o.status === 'pending').length;
+      const badgeEl = document.getElementById('order-badge-count');
+      const tabCountEl = document.getElementById('tab-order-count');
+
+      tabCountEl.textContent = orders.length;
+      if (pendingCount > 0) {
+        badgeEl.textContent = pendingCount;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+    }
+
+    // Render Orders in Backend
+    function renderAdminOrders() {
+      const listEl = document.getElementById('admin-orders-list');
+      updateOrderBadges();
+
+      if (orders.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white/80 rounded-2xl p-6 text-center border border-amber-200/70 space-y-1">
+            <p class="text-xs font-semibold text-slate-500">ยังไม่มีออเดอร์ใหม่เข้ามาในขณะนี้</p>
+            <p class="text-[11px] text-slate-400">ลองกดสั่งซื้อและแนบสลิปจากหน้าเว็บเพื่อทดสอบระบบได้เลยค่ะ</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = orders.map(order => {
+        const isDone = order.status === 'completed';
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border ${isDone ? 'border-emerald-200' : 'border-rose-200'} shadow-xs space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-500">${order.id}</span>
+                  <span class="text-[10px] text-slate-400">• ${order.time} น.</span>
+                  ${isDone
+                    ? '<span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">ส่งมอบแล้ว ✅</span>'
+                    : '<span class="text-[10px] bg-rose-100 text-rose-600 px-2 py-0.5 rounded-full font-semibold">รอตรวจสลิป & ส่งงาน ⏳</span>'}
+                </div>
+                <h4 class="font-bold text-sm text-slate-800 mt-0.5">${order.productTitle} <span class="text-rose-500">(${order.price}.-)</span></h4>
+              </div>
+
+              <!-- Slip Thumbnail Button -->
+              <button onclick="viewSlipImage('${order.id}')" class="shrink-0 flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition">
+                <i class="fa-solid fa-image"></i> ดูสลิป
+              </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-2.5 text-xs space-y-1 text-slate-600">
+              <p><strong>📩 ข้อมูลลูกค้า:</strong> <span class="text-slate-900 select-all">${order.customerDetail}</span></p>
+              <p><strong>💬 ติดต่อกลับ:</strong> <span class="text-slate-900 select-all">${order.customerContact}</span></p>
+              ${isDone ? `<p class="text-emerald-700 pt-1 border-t border-slate-200"><strong>🔑 รหัส/ลิงก์ที่ส่งแล้ว:</strong> ${order.deliveredCredential}</p>` : ''}
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+              <button onclick="openFulfillModal('${order.id}')" class="${isDone ? 'bg-slate-600 hover:bg-slate-700' : 'bg-emerald-500 hover:bg-emerald-600'} text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>${isDone ? 'แก้ไข / คัดลอกรหัสส่งอีกครั้ง' : 'ส่งมอบงาน / ใส่รหัสลูกค้า'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function viewSlipImage(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order || !order.slipImage) return;
+      document.getElementById('slip-viewer-img').src = order.slipImage;
+      const modal = document.getElementById('slip-viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSlipViewer() {
+      const modal = document.getElementById('slip-viewer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Fulfill Modal (Send App Credentials to Customer)
+    function openFulfillModal(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      activeFulfillOrderId = orderId;
+
+      document.getElementById('fulfill-customer-info').innerHTML = `
+        <p><strong>ออเดอร์:</strong> ${order.id} — ${order.productTitle} (${order.price}.-)</p>
+        <p><strong>ข้อมูลลูกค้า:</strong> ${order.customerDetail}</p>
+        <p><strong>ช่องทางติดต่อ:</strong> ${order.customerContact}</p>
+      `;
+      document.getElementById('fulfill-cred-input').value = order.deliveredCredential || '';
+
+      const modal = document.getElementById('fulfill-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFulfillModal() {
+      const modal = document.getElementById('fulfill-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmFulfillOrder() {
+      const order = orders.find(o => o.id === activeFulfillOrderId);
+      if (!order) return;
+
+      const cred = document.getElementById('fulfill-cred-input').value.trim();
+      if (!cred) {
+        showToast('กรุณากรอกรหัสผ่าน ลิงก์ หรือข้อความส่งมอบงานก่อนนะคะ', true);
+        return;
+      }
+
+      order.status = 'completed';
+      order.deliveredCredential = cred;
+
+      renderAdminOrders();
+      closeFulfillModal();
+
+      const deliveryMessage = [
+        `✨ จัดส่งเรียบร้อยแล้วนะคะ ขอบคุณที่อุดหนุนค่ะ 💕`,
+        `📦 รายการ: ${order.productTitle}`,
+        `📩 บัญชีลูกค้า: ${order.customerDetail}`,
+        `🔑 ข้อมูลเข้าใช้งาน / สถานะ: ${cred}`,
+        `-------------------`,
+        `📌 รบกวนตรวจสอบการใช้งาน หากติดปัญหาตรงไหนทักแจ้งได้เลยนะคะ 🙏`
+      ].join('\n');
+
+      copyTextToClipboard(deliveryMessage, 'บันทึกส่งมอบงาน & คัดลอกข้อความส่งลูกค้าเรียบร้อย!');
+    }
+
+    // Add / Delete Products in Backend
+    function addNewProduct() {
+      const title = document.getElementById('new-prod-title').value.trim();
+      const category = document.getElementById('new-prod-cat').value;
+      const price = parseInt(document.getElementById('new-prod-price').value, 10);
+      const discount = parseInt(document.getElementById('new-prod-discount').value, 10) || 0;
+      const subtitle = document.getElementById('new-prod-sub').value.trim() || 'พร้อมส่ง ใช้งานได้ทันที';
+      const badge = document.getElementById('new-prod-badge').value.trim() || 'มาใหม่ ✨';
+      const color = document.getElementById('new-prod-color').value;
+      const rawFeatures = document.getElementById('new-prod-features').value.trim();
+
+      if (!title || isNaN(price) || price <= 0) {
+        showToast('กรุณากรอกชื่อแอพและราคาให้ถูกต้องนะคะ', true);
+        return;
+      }
+
+      const featuresList = rawFeatures
+        ? rawFeatures.split(',').map(f => f.trim()).filter(Boolean)
+        : ['ใช้งานได้จริง 100%', 'ส่งไว ไม่ต้องรอนาน', 'ดูแลตลอดอายุการใช้งาน'];
+
+      const isSticker = category === 'stickers';
+      const newProduct = {
+        id: 'custom-' + Date.now(),
+        category,
+        title,
+        subtitle,
+        price,
+        discount,
+        badge,
+        color,
+        icon: isSticker ? 'fa-gift' : 'fa-wand-magic-sparkles',
+        features: featuresList,
+        inputLabel: isSticker ? 'ไอดีไลน์ (LINE ID) หรือเบอร์โทรผู้รับ' : 'กรอกอีเมล / ชื่อแอคเคาท์ลูกค้า',
+        inputPlaceholder: isSticker ? 'กรอก LINE ID ที่เปิดรับแอดเพื่อน' : 'เช่น yourname@gmail.com'
+      };
+
+      products.unshift(newProduct);
+
+      document.getElementById('new-prod-title').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-discount').value = '0';
+      document.getElementById('new-prod-sub').value = '';
+      document.getElementById('new-prod-features').value = '';
+
+      renderProducts(currentCategory);
+      renderAdminProductList();
+      showToast(`เพิ่ม "${title}" ขึ้นหน้าร้านเรียบร้อยแล้ว! 🎉`);
+    }
+
+    function deleteProduct(productId) {
+      products = products.filter(p => p.id !== productId);
+      renderProducts(currentCategory);
+      renderAdminProductList();
+      showToast('ลบรายการออกจากหน้าร้านแล้ว');
+    }
+
+    function resetDefaultProducts() {
+      products = [...defaultProducts];
+      renderProducts(currentCategory);
+      renderAdminProductList();
+      showToast('รีเซ็ตรายการสินค้ากลับเป็นค่าเริ่มต้นแล้ว');
+    }
+
+    function renderAdminProductList() {
+      const listEl = document.getElementById('admin-product-list');
+      const countEl = document.getElementById('admin-prod-count');
+      countEl.textContent = products.length;
+
+      if (products.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">ยังไม่มีรายการสินค้าในร้าน</p>';
+        return;
+      }
+
+      listEl.innerHTML = products.map(p => `
+        <div class="py-2 flex items-center justify-between gap-2 text-xs">
+          <div class="truncate">
+            <span class="font-semibold text-slate-800">${p.title}</span>
+            <span class="text-rose-500 font-bold ml-1.5">${p.price}.-</span>
+            ${p.discount > 0 ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full ml-1">รีลด ${p.discount}.-</span>` : ''}
+          </div>
+          <button onclick="deleteProduct('${p.id}')" class="text-rose-400 hover:text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition shrink-0">
+            <i class="fa-solid fa-trash-can"></i> ลบ
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Save Bank Settings
+    function saveBankInfo() {
+      const bName = document.getElementById('bank-name-input').value.trim();
+      const bNum = document.getElementById('bank-num-input').value.trim();
+      const bHolder = document.getElementById('bank-holder-input').value.trim();
+
+      if (!bName || !bNum || !bHolder) {
+        showToast('กรุณากรอกข้อมูลบัญชีให้ครบทุกช่องนะคะ', true);
+        return;
+      }
+
+      bankInfo = { bankName: bName, accountNumber: bNum, accountHolder: bHolder };
+      showToast('บันทึกข้อมูลบัญชีธนาคารเรียบร้อยแล้ว! 💳');
+    }
+
+    // Toast UI
+    let toastTimeout;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0'
+        : 'fa-solid fa-circle-check text-emerald-400 text-base shrink-0';
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('-translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('-translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts('all');
+      renderAdminProductList();
+      renderAdminOrders();
+    });
+  </script>
+</body>
+</html>
